@@ -481,6 +481,31 @@ func TestVhostRedirectKeepsHTTPSPort(t *testing.T) {
 	}
 }
 
+func TestVhostIdentityRoute(t *testing.T) {
+	out, err := executeTemplate("files/httpd/httpd-vhosts.conf.tmpl", sampleData(catalog.Mode{}, nil, false))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, rest, ok := strings.Cut(string(out), "<VirtualHost *:80>")
+	if !ok {
+		t.Fatal("missing HTTP vhost")
+	}
+	vhost, _, ok := strings.Cut(rest, "</VirtualHost>")
+	if !ok {
+		t.Fatal("missing HTTP vhost end")
+	}
+	want := `RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteRule ^/psama/token/identity$ "http://psama:8090/auth/token/identity" [P,L]`
+	route := strings.Index(vhost, want)
+	if route < 0 {
+		t.Fatal("missing exact identity route with its localhost Host condition")
+	}
+	redirect := strings.Index(vhost, "RewriteRule ^ https://")
+	if redirect < 0 || route >= redirect {
+		t.Fatal("identity route must precede the HTTPS redirect")
+	}
+}
+
 func TestVhostSetsTheCSPFloor(t *testing.T) {
 	out, err := executeTemplate("files/httpd/httpd-vhosts.conf.tmpl", sampleData(catalog.Mode{}, nil, false))
 	if err != nil {

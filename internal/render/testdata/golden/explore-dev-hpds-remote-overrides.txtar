@@ -555,6 +555,9 @@ PassEnv GATEWAY_DOCS_ENABLED
     RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
     RewriteRule ^/picsure/(.*)$ "http://gateway:8080/$1" [P,L]
 
+    RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteRule ^/psama/token/identity$ "http://psama:8090/auth/token/identity" [P,L]
+
     # Keep the stack's HTTPS port, which isn't 443 when several stacks share a
     # host.
     RewriteRule ^ https://%{SERVER_NAME}:8443/ [L,NE,R=301]
