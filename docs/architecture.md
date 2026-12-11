@@ -727,7 +727,7 @@ the manifest.
   password it is exit 3, as is a missing key file once secrets.yaml
   exists. A malformed key file is an error too. Neither is ever replaced. Formats follow the
   bash: 24 `[A-Za-z0-9]` characters for DB passwords, 32-byte hex for the
-  query, application and logging tokens, 16-byte hex for the obfuscation
+  query-service, internal, application and logging tokens, 16-byte hex for the obfuscation
   salt, lowercase v4 UUIDs, and 32 lowercase hex characters for the HPDS
   key. The introspection token isn't generated: the caller issues it with
   `jwt.Introspection` and saves it with `SaveSecrets`.

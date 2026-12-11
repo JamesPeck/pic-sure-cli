@@ -130,6 +130,8 @@ services:
       CONSENT_BASED_AUTHORIZATION_ENABLED: "false"
       PSAMA_URL: http://psama:8090
       QUERY_SERVICE_INTERNAL_TOKEN: ${QUERY_SERVICE_INTERNAL_TOKEN}
+      # Checked on /internal/**, which visualization calls.
+      PICSURE_INTERNAL_TOKEN: ${PICSURE_INTERNAL_TOKEN}
       # Open-path aggregation and obfuscation.
       VISUALIZATION_URL: http://visualization
       AGGREGATE_OBFUSCATION_THRESHOLD: "10"
@@ -233,6 +235,9 @@ services:
       PICSURE_ACTUATOR_EXPOSURE: health
       LOGGING_API_KEY: ${LOGGING_API_KEY}
       LOGGING_SERVICE_URL: http://pic-sure-logging/
+      # PFB exports fetch concept metadata from the dictionary's /internal/**.
+      DICTIONARY_URL: http://dictionary-api
+      PICSURE_INTERNAL_TOKEN: ${PICSURE_INTERNAL_TOKEN}
     networks:
       - query
     # Liveness, not the deep aggregate: HPDS reports DOWN whenever no data is
@@ -266,6 +271,7 @@ services:
       CHART_MAX_CATEGORIES: "7"
       REST_TEMPLATE_CONNECT_TIMEOUT: "5000"
       REST_TEMPLATE_READ_TIMEOUT: "30000"
+      PICSURE_INTERNAL_TOKEN: ${PICSURE_INTERNAL_TOKEN}
       PICSURE_ACTUATOR_EXPOSURE: health
       LOGGING_API_KEY: ${LOGGING_API_KEY}
       LOGGING_SERVICE_URL: http://pic-sure-logging/
@@ -290,6 +296,8 @@ services:
       POSTGRES_DB: dictionary
       POSTGRES_USER: picsure
       POSTGRES_PASSWORD: ${DB_DICTIONARY_PASSWORD}
+      # Checked on /internal/**, which HPDS calls.
+      PICSURE_INTERNAL_TOKEN: ${PICSURE_INTERNAL_TOKEN}
       PICSURE_ACTUATOR_EXPOSURE: health
       LOGGING_API_KEY: ${LOGGING_API_KEY}
       LOGGING_SERVICE_URL: http://pic-sure-logging/
@@ -298,6 +306,7 @@ services:
     networks:
       - app
       - data
+      - query # hpds is isolated on the query network but calls /internal/** here
     depends_on:
       dictionary-db:
         condition: service_healthy
@@ -472,7 +481,8 @@ networks:
     internal: true
     labels: {"org.hms-dbmi.picsure.stack": "golden", "org.hms-dbmi.picsure.stack-dir": "/stacks/golden", "org.hms-dbmi.picsure.stack-id": "0123456789abcdef0123456789abcdef"}
   # Isolates HPDS from the app tier: only the query service (its query path),
-  # the gateway (/system/status) and logging (audit events) join it.
+  # the gateway (/system/status), logging (audit events) and the dictionary
+  # API (PFB export metadata) join it.
   query:
     driver: bridge
     internal: true

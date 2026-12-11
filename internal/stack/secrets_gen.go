@@ -79,6 +79,7 @@ func (sec *Secrets) generate(r io.Reader) (bool, error) {
 	fill(g, &sec.DBAirflowPassword, password)
 	fill(g, &sec.DictionaryDBPassword, password)
 	fill(g, &sec.QueryServiceInternalToken, hexToken(32))
+	fill(g, &sec.PicsureInternalToken, hexToken(32))
 	fill(g, &sec.PicsureApplicationToken, hexToken(32))
 	fill(g, &sec.LoggingAPIKey, hexToken(32))
 	fill(g, &sec.AggregateObfuscationSalt, hexToken(16))

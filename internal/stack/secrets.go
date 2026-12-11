@@ -51,9 +51,12 @@ type Secrets struct {
 	Auth0ClientSecretGenerated bool `yaml:"auth0_client_secret_generated,omitempty"`
 
 	QueryServiceInternalToken Secret `yaml:"query_service_internal_token"`
-	PicsureApplicationToken   Secret `yaml:"picsure_application_token"`
-	LoggingAPIKey             Secret `yaml:"logging_api_key"`
-	AggregateObfuscationSalt  Secret `yaml:"aggregate_obfuscation_salt"`
+	// PicsureInternalToken guards /internal/** on the query service and the
+	// dictionary API; HPDS and visualization send it.
+	PicsureInternalToken     Secret `yaml:"picsure_internal_token"`
+	PicsureApplicationToken  Secret `yaml:"picsure_application_token"`
+	LoggingAPIKey            Secret `yaml:"logging_api_key"`
+	AggregateObfuscationSalt Secret `yaml:"aggregate_obfuscation_salt"`
 
 	// IntrospectionToken is PSAMA's introspection token (§9.4), issued
 	// from Auth0ClientSecret and ApplicationUUID, and renewed by update
@@ -82,7 +85,7 @@ func (sec *Secrets) values() []Secret {
 	return []Secret{
 		sec.DBRootPassword, sec.DBRemoteRootPassword, sec.DBPicsurePassword, sec.DBAuthPassword, sec.DBAirflowPassword, sec.DictionaryDBPassword,
 		sec.Auth0ClientSecret,
-		sec.QueryServiceInternalToken, sec.PicsureApplicationToken, sec.LoggingAPIKey, sec.AggregateObfuscationSalt,
+		sec.QueryServiceInternalToken, sec.PicsureInternalToken, sec.PicsureApplicationToken, sec.LoggingAPIKey, sec.AggregateObfuscationSalt,
 		sec.IntrospectionToken,
 		sec.EmailPassword,
 	}

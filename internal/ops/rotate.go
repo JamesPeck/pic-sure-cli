@@ -33,6 +33,7 @@ const (
 	SecretDictionaryDB       = "dictionary-db"
 	SecretIntrospectionToken = "introspection-token"
 	SecretQueryServiceToken  = "query-service-token"
+	SecretInternalToken      = "internal-token"
 	SecretApplicationToken   = "application-token"
 	SecretLoggingKey         = "logging-key"
 	SecretObfuscationSalt    = "obfuscation-salt"
@@ -44,7 +45,7 @@ const (
 func RotateNames() []string {
 	return []string{
 		SecretDBRoot, SecretDBPicsure, SecretDBAuth, SecretDBAirflow, SecretDictionaryDB,
-		SecretIntrospectionToken, SecretQueryServiceToken, SecretApplicationToken, SecretLoggingKey, SecretObfuscationSalt,
+		SecretIntrospectionToken, SecretQueryServiceToken, SecretInternalToken, SecretApplicationToken, SecretLoggingKey, SecretObfuscationSalt,
 		SecretHPDSKey, SecretAuth0ClientSecret,
 	}
 }
@@ -264,6 +265,9 @@ func (r *rotator) prepare() error {
 	case SecretQueryServiceToken:
 		gen(&next.QueryServiceInternalToken, token(32))
 		r.vars = []string{"QUERY_SERVICE_INTERNAL_TOKEN"}
+	case SecretInternalToken:
+		gen(&next.PicsureInternalToken, token(32))
+		r.vars = []string{"PICSURE_INTERNAL_TOKEN"}
 	case SecretApplicationToken:
 		gen(&next.PicsureApplicationToken, token(32))
 		r.vars = []string{"PICSURE_APPLICATION_TOKEN"}

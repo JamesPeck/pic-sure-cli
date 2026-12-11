@@ -470,6 +470,7 @@ func ComposeEnv(cfg *stack.Config, sec *stack.Secrets) ([]string, error) {
 		"AUTH0_CLIENT_SECRET":          string(sec.Auth0ClientSecret),
 		"PICSURE_INTROSPECTION_TOKEN":  string(sec.IntrospectionToken),
 		"QUERY_SERVICE_INTERNAL_TOKEN": string(sec.QueryServiceInternalToken),
+		"PICSURE_INTERNAL_TOKEN":       string(sec.PicsureInternalToken),
 		"PICSURE_APPLICATION_TOKEN":    string(sec.PicsureApplicationToken),
 		"LOGGING_API_KEY":              string(sec.LoggingAPIKey),
 		"AGGREGATE_OBFUSCATION_SALT":   string(sec.AggregateObfuscationSalt),

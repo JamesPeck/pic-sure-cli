@@ -134,6 +134,7 @@ func goldenSecrets() *stack.Secrets {
 		DictionaryDBPassword:      "SECRETdbdictionary000000",
 		Auth0ClientSecret:         "SECRETauth0clientsecret0000000000000000",
 		QueryServiceInternalToken: "SECRETquerytoken",
+		PicsureInternalToken:      "SECRETinternaltoken",
 		PicsureApplicationToken:   "SECRETapptoken",
 		LoggingAPIKey:             "SECRETloggingkey",
 		AggregateObfuscationSalt:  "SECRETsalt",
