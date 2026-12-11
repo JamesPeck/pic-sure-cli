@@ -10,8 +10,9 @@ which are recreated. NAME is one of:
   db-root, db-picsure, db-auth, db-airflow   MySQL passwords (ALTER USER)
   dictionary-db                              the dictionary Postgres password
   introspection-token                        PSAMA's token, re-issued
-  query-service-token, application-token,
-  logging-key, obfuscation-salt              read by the services only
+  query-service-token, internal-token,
+  application-token, logging-key,
+  obfuscation-salt                           read by the services only
   hpds-key                                   the HPDS encryption key
   auth0-client-secret                        the Auth0 application's secret
 

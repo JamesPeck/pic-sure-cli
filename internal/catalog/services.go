@@ -118,7 +118,8 @@ func Services() []Service {
 			"hpds-data", "hpds-genomic", "shared-hpds-data", "hpds-genomic-copy", "hpds-csv", "hpds-query-results", "hpds-logs",
 		}, Phase: PhaseApp},
 		{Name: "visualization", Image: "pic-sure-visualization", Networks: []string{"app"}, Volumes: []string{"visualization-logs"}, Phase: PhaseApp},
-		{Name: "dictionary-api", Image: "pic-sure-dictionary-api", Networks: []string{"app", "data"}, Volumes: []string{"dictionary-logs"}, Phase: PhaseApp, RestartAfterMigrate: true},
+		// HPDS calls its /internal/** over the query network.
+		{Name: "dictionary-api", Image: "pic-sure-dictionary-api", Networks: []string{"app", "data", "query"}, Volumes: []string{"dictionary-logs"}, Phase: PhaseApp, RestartAfterMigrate: true},
 		{Name: "dictionary-dump", Image: "pic-sure-dictionary-dump", Networks: []string{"data"}, Volumes: []string{"dictionary-logs"}, Phase: PhaseApp},
 		// HPDS sends audit events to it over the query network.
 		{Name: "pic-sure-logging", Image: "pic-sure-logging", Networks: []string{"app", "query"}, Volumes: []string{"logging-logs"}, Phase: PhaseApp},

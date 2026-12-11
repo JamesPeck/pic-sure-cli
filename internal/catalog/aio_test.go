@@ -57,6 +57,12 @@ func TestReactorImagesMatchAIO(t *testing.T) {
 	}
 }
 
+// extraNetworks are networks a service joins that AIO's doesn't, each a
+// deliberate difference listed in internal/render/templates/README.md.
+var extraNetworks = map[string][]string{
+	"dictionary-api": {"query"},
+}
+
 func TestServicesMatchAIO(t *testing.T) {
 	dir := aioDir(t)
 	base := parseComposeServices(t, filepath.Join(dir, "docker-compose.yml"))
@@ -76,7 +82,7 @@ func TestServicesMatchAIO(t *testing.T) {
 		} else if aio.image != img.Ref {
 			t.Errorf("service %s: AIO image %s, catalog %s", name, aio.image, img.Ref)
 		}
-		if !sameSet(aio.networks, s.Networks) {
+		if !sameSet(append(slices.Clone(aio.networks), extraNetworks[name]...), s.Networks) {
 			t.Errorf("service %s: AIO networks %v, catalog %v", name, aio.networks, s.Networks)
 		}
 	}

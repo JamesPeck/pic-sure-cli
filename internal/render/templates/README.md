@@ -141,6 +141,12 @@ Compose:
   `.picsure-published`, which `cp -a` can write before the rest of the set,
   so an interrupted copy passed as complete.
 - `LOGGING_API_KEY` has no `disabled` fallback: pic-sure always generates it.
+- `PICSURE_INTERNAL_TOKEN` is set on the query service, hpds, visualization
+  and dictionary-api, and hpds gets `DICTIONARY_URL: http://dictionary-api`,
+  for PFB exports (pic-sure v5.3.0, ALS-13611 and ALS-13635). AIO `main` sets
+  the same keys (275b05d, 0bdc87d); `aio-compose` has neither. dictionary-api
+  also joins the `query` network, since hpds sits only on it and must reach
+  the dictionary's `/internal/**`.
 
 Dev variants:
 - No `build:` sections: pic-sure builds dev images itself (§7.3), and each

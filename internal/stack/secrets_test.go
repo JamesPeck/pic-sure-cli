@@ -33,6 +33,7 @@ func TestEnsureSecretsGenerates(t *testing.T) {
 		{"DBAirflowPassword", string(sec.DBAirflowPassword), passwordRE},
 		{"DictionaryDBPassword", string(sec.DictionaryDBPassword), passwordRE},
 		{"QueryServiceInternalToken", string(sec.QueryServiceInternalToken), hex64RE},
+		{"PicsureInternalToken", string(sec.PicsureInternalToken), hex64RE},
 		{"PicsureApplicationToken", string(sec.PicsureApplicationToken), hex64RE},
 		{"LoggingAPIKey", string(sec.LoggingAPIKey), hex64RE},
 		{"AggregateObfuscationSalt", string(sec.AggregateObfuscationSalt), hex32RE},
